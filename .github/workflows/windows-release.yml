@@ -21,10 +21,10 @@ jobs:
           BUILD_INPUT_KEY: ${{ secrets.BUILD_INPUT_KEY }}
         run: |
           $key = "$env:RUNNER_TEMP\build_input_key"
-          Set-Content $key $env:BUILD_INPUT_KEY -NoNewline
+          [IO.File]::WriteAllText($key, $env:BUILD_INPUT_KEY.Trim() + "`n")
           icacls $key /inheritance:r /grant:r "$env:USERNAME`:R" | Out-Null
           $env:GIT_SSH_COMMAND = "ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-          git clone --depth 1 git@github.com:Clariseprime/jinpaihui-build-inputs.git build-inputs
+          ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -T git@github.com; git clone --depth 1 git@github.com:Clariseprime/jinpaihui-build-inputs.git build-inputs
       - name: Install Inno Setup 6
         run: choco install innosetup -y --no-progress
       - name: Build installer
