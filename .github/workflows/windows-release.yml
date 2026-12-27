@@ -15,6 +15,16 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch private build inputs
+        shell: pwsh
+        env:
+          BUILD_INPUT_KEY: ${{ secrets.BUILD_INPUT_KEY }}
+        run: |
+          $key = "$env:RUNNER_TEMP\build_input_key"
+          Set-Content $key $env:BUILD_INPUT_KEY -NoNewline
+          icacls $key /inheritance:r /grant:r "$env:USERNAME`:R" | Out-Null
+          $env:GIT_SSH_COMMAND = "ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          git clone --depth 1 git@github.com:Clariseprime/jinpaihui-build-inputs.git build-inputs
       - name: Install Inno Setup 6
         run: choco install innosetup -y --no-progress
       - name: Build installer

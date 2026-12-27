@@ -38,9 +38,20 @@ Copy-Item "$Build\tpz\templates\*" $TplDir -Recurse -Force
 $Client = Join-Path $Build "client"
 if (Test-Path $Client) { Remove-Item $Client -Recurse -Force }
 Copy-Item "$Root\client" $Client -Recurse
+# 私有构建输入：差异补丁与原版资源仅合入构建副本，不进公开历史
+$Inputs = Join-Path $Root "build-inputs"
+if (Test-Path "$Inputs\client.patch") {
+  Push-Location $Build
+  git init -q .
+  git apply --check "$Inputs\client.patch"
+  git apply "$Inputs\client.patch"
+  Pop-Location
+  Copy-Item "$Inputs\overlay\client\*" $Client -Recurse -Force
+  Write-Host "private build inputs applied"
+}
 if ($ApiBase) {
   $proj = Get-Content "$Client\project.godot" -Raw
-  $proj = $proj -replace 'server/base_url="[^"]*"', "server/base_url=`"$ApiBase`""
+  $proj = $proj -replace 'server/base_url="[^"]*"', "server/base_url=`"$ApiBase`"`nserver/official_build=true"
   Set-Content "$Client\project.godot" $proj -NoNewline
   $sc = Get-Content "$Client\scripts\server_client.gd" -Raw
   $sc = $sc.Replace("http://127.0.0.1:18080", $ApiBase)
