@@ -60,10 +60,6 @@ Copy-Item "$PSScriptRoot\README-player.txt" "$Stage\README.txt"
 # 4. Inno Setup 打包
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 if (-not (Test-Path $iscc)) { $iscc = "$env:ProgramFiles\Inno Setup 6\ISCC.exe" }
-$lang = Join-Path (Split-Path $iscc) "Languages\ChineseSimplified.isl"
-if (-not (Test-Path $lang)) {
-  Invoke-WebRequest "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/ChineseSimplified.isl" -OutFile $lang
-}
 & $iscc "/DStageDir=$Stage" "/DOutputDir=$Output" "$PSScriptRoot\installer.iss"
 $setup = Get-ChildItem $Output -Filter "*-Setup.exe" | Select-Object -First 1
 $hash = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLower()
