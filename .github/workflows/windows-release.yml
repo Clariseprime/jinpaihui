@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       api_base:
-        description: "正式游戏 API 基址"
-        required: true
-        default: "https://142.11.223.239.sslip.io"
+        description: "正式游戏 API 基址（留空则使用仓库 Actions 变量 JPH_API_BASE）"
+        required: false
+        default: ""
   push:
     tags: ["v*"]
 permissions:
@@ -26,17 +26,23 @@ jobs:
           $keyF = $key -replace '\\','/'
           $env:GIT_SSH_COMMAND = "ssh -i $keyF -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
           ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -T git@github.com; git clone --depth 1 git@github.com:Clariseprime/jinpaihui-build-inputs.git build-inputs
+      - name: Check API base configured
+        shell: pwsh
+        env:
+          JPH_API_BASE: ${{ inputs.api_base || vars.JPH_API_BASE }}
+        run: |
+          if (-not $env:JPH_API_BASE) { throw "JPH_API_BASE is not configured: set the repository Actions variable JPH_API_BASE or pass api_base when dispatching." }
       - name: Install Inno Setup 6
         run: choco install innosetup -y --no-progress
       - name: Build installer
         shell: pwsh
         env:
-          JPH_API_BASE: ${{ inputs.api_base || 'https://142.11.223.239.sslip.io' }}
+          JPH_API_BASE: ${{ inputs.api_base || vars.JPH_API_BASE }}
         run: ./packaging/windows/build.ps1
       - name: Verify artifact
         shell: pwsh
         env:
-          JPH_API_BASE: ${{ inputs.api_base || 'https://142.11.223.239.sslip.io' }}
+          JPH_API_BASE: ${{ inputs.api_base || vars.JPH_API_BASE }}
         run: ./packaging/windows/verify.ps1
       - uses: actions/upload-artifact@v4
         with:
