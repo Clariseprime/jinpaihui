@@ -49,8 +49,8 @@ if ($ApiBase) {
 }
 
 # 3. Release 导出 Windows x64（内嵌 PCK、无控制台）
-& $Godot --headless --path $Client --import
-& $Godot --headless --path $Client --export-release "Windows Desktop" "$Stage\JinPaiHui.exe"
+& $Godot --headless --path $Client --import 2>&1 | Select-Object -Last 20
+& $Godot --headless --verbose --path $Client --export-release "Windows Desktop" "$Stage\JinPaiHui.exe" 2>&1 | Select-Object -Last 60
 if (-not (Test-Path "$Stage\JinPaiHui.exe")) { throw "导出失败" }
 Copy-Item "$Root\LICENSE" "$Stage\LICENSE.txt"
 New-Item -ItemType Directory -Force "$Stage\ThirdPartyLicenses" | Out-Null
