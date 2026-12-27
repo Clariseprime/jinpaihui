@@ -1,0 +1,129 @@
+{
+  "_meta": {
+    "schema": "tactics_cases/1",
+    "purpose": "G6 战术固定局面：断言 AI 在该局面下的行为语义（该压/该放/该叫），不是胜率也不是真人水平。",
+    "assert_note": "expect.action_type 必须相等；expect.not_action_type 表示明确不该出现的行为（例如队友出牌且对手不威胁时不该接）。"
+  },
+  "cases": [
+    {
+      "name": "landlord_must_beat_when_farmer_one_card_left",
+      "note": "地主手里有王炸，农民只剩 1 张单牌并已出过一张 3，地主不出就放跑对手",
+      "options": {"difficulty": "normal", "seed": "7"},
+      "expect": {"action_type": "play"},
+      "observation": {
+        "schema_version": 1,
+        "round_id": "tac-1",
+        "ruleset_id": "classic_score_v1",
+        "revision": 22,
+        "phase": "playing",
+        "viewer_seat": 0,
+        "hand": [4, 8, 52, 53],
+        "hand_sizes": [4, 1, 9],
+        "landlord": 0,
+        "bottom_cards": [20, 24, 28],
+        "bids": [3, 0, 0],
+        "bid_current": 3,
+        "current_seat": 0,
+        "target": {"type": "play", "cards": [0], "pattern": "single", "main_rank": 3, "chain_length": 1, "card_count": 1},
+        "target_seat": 1,
+        "pass_streak": 0,
+        "plays_count": [4, 5, 3],
+        "history": [
+          {"revision": 20, "seq": 40, "seat": 1, "move": {"type": "play", "cards": [0], "pattern": "single", "main_rank": 3, "chain_length": 1, "card_count": 1}}
+        ],
+        "multiplier": 3,
+        "multiplier_breakdown": {"bid": 3, "bombs": 0, "rocket": 0, "spring": false, "anti_spring": false, "cap": 1024},
+        "finished": false,
+        "winner_side": "",
+        "legal_actions": [
+          {"type": "pass", "cards": []},
+          {"type": "play", "cards": [4], "pattern": "single", "main_rank": 4, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [8], "pattern": "single", "main_rank": 5, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [52], "pattern": "single", "main_rank": 16, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [53], "pattern": "single", "main_rank": 17, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [52, 53], "pattern": "rocket", "main_rank": 17, "chain_length": 1, "card_count": 2}
+        ]
+      }
+    },
+    {
+      "name": "farmer_should_not_beat_teammate_without_threat",
+      "note": "农民甲出单张，农民乙手牌完整、地主还有 9 张，乙没有理由压队友",
+      "options": {"difficulty": "normal", "seed": "11"},
+      "expect": {"action_type": "pass"},
+      "observation": {
+        "schema_version": 1,
+        "round_id": "tac-2",
+        "ruleset_id": "classic_score_v1",
+        "revision": 18,
+        "phase": "playing",
+        "viewer_seat": 2,
+        "hand": [8, 12, 16, 20, 24, 28, 44, 45],
+        "hand_sizes": [9, 9, 8],
+        "landlord": 0,
+        "bottom_cards": [0, 1, 2],
+        "bids": [2, 0, 0],
+        "bid_current": 2,
+        "current_seat": 2,
+        "target": {"type": "play", "cards": [4], "pattern": "single", "main_rank": 4, "chain_length": 1, "card_count": 1},
+        "target_seat": 1,
+        "pass_streak": 0,
+        "plays_count": [5, 3, 3],
+        "history": [
+          {"revision": 16, "seq": 33, "seat": 0, "move": {"type": "play", "cards": [48], "pattern": "single", "main_rank": 15, "chain_length": 1, "card_count": 1}},
+          {"revision": 17, "seq": 34, "seat": 1, "move": {"type": "play", "cards": [4], "pattern": "single", "main_rank": 4, "chain_length": 1, "card_count": 1}}
+        ],
+        "multiplier": 2,
+        "multiplier_breakdown": {"bid": 2, "bombs": 0, "rocket": 0, "spring": false, "anti_spring": false, "cap": 1024},
+        "finished": false,
+        "winner_side": "",
+        "legal_actions": [
+          {"type": "pass", "cards": []},
+          {"type": "play", "cards": [8], "pattern": "single", "main_rank": 5, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [12], "pattern": "single", "main_rank": 6, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [16], "pattern": "single", "main_rank": 7, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [20], "pattern": "single", "main_rank": 8, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [24], "pattern": "single", "main_rank": 9, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [28], "pattern": "single", "main_rank": 10, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [44], "pattern": "single", "main_rank": 14, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [45], "pattern": "single", "main_rank": 14, "chain_length": 1, "card_count": 1}
+        ]
+      }
+    },
+    {
+      "name": "strong_hand_should_bid_not_pass",
+      "note": "手牌含双王 + 四个 3 + 炸弹，叫分阶段不该不叫",
+      "options": {"difficulty": "normal", "seed": "3"},
+      "expect": {"action_type": "bid", "not_bid_score": 0},
+      "observation": {
+        "schema_version": 1,
+        "round_id": "tac-3",
+        "ruleset_id": "classic_score_v1",
+        "revision": 2,
+        "phase": "bidding",
+        "viewer_seat": 1,
+        "hand": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 52, 53],
+        "hand_sizes": [17, 17, 17],
+        "landlord": -1,
+        "bottom_cards": [],
+        "bids": [-1, -1, -1],
+        "bid_current": 0,
+        "current_seat": 1,
+        "target": {},
+        "target_seat": -1,
+        "pass_streak": 0,
+        "plays_count": [0, 0, 0],
+        "history": [],
+        "multiplier": 1,
+        "multiplier_breakdown": {"bid": 1, "bombs": 0, "rocket": 0, "spring": false, "anti_spring": false, "cap": 1024},
+        "finished": false,
+        "winner_side": "",
+        "legal_actions": [
+          {"type": "bid", "score": 0},
+          {"type": "bid", "score": 1},
+          {"type": "bid", "score": 2},
+          {"type": "bid", "score": 3}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="680" viewBox="0 0 1060 680">
+ <defs>
+  <radialGradient id="jade" cx="60%" cy="22%" r="76%"><stop stop-color="#39523a"/><stop offset=".42" stop-color="#16372b"/><stop offset=".83" stop-color="#091c17"/><stop offset="1" stop-color="#111e16"/></radialGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3f2413"/><stop offset=".25" stop-color="#d6a057"/><stop offset=".38" stop-color="#fff2bf"/><stop offset=".54" stop-color="#78502c"/><stop offset=".72" stop-color="#c18d50"/><stop offset="1" stop-color="#392819"/></linearGradient>
+  <linearGradient id="base" x2="0" y2="1"><stop stop-color="#2e2420"/><stop offset=".32" stop-color="#d0984b"/><stop offset=".52" stop-color="#62401f"/><stop offset="1" stop-color="#241c12"/></linearGradient>
+  <pattern id="weave" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 14Q14 0 28 14Q14 28 0 14M14 0Q28 14 14 28Q0 14 14 0" fill="none" stroke="#d9c98e" stroke-opacity=".07" stroke-width=".5"/></pattern>
+  <path id="shape" d="M16 597C38 535 47 378 93 242C124 148 177 117 312 86C447 54 574 20 677 14C845 2 981 64 1055 158L1060 642Q610 668 74 634Q23 631 16 597Z"/>
+ </defs>
+ <use href="#shape" transform="translate(0 9)" fill="#160f08" opacity=".54"/>
+ <use href="#shape" fill="url(#jade)" stroke="url(#rim)" stroke-width="9"/>
+ <use href="#shape" fill="url(#weave)" stroke="#d4a760" stroke-opacity=".51" stroke-width="1.2"/>
+ <path d="M17 602Q30 632 78 636Q574 668 1060 640V653Q575 679 75 650Q24 647 17 619Z" fill="url(#base)"/>
+ <path d="M112 192C158 123 248 110 392 78C538 47 615 20 687 21C826 15 948 55 1024 123" fill="none" stroke="#f7c578" stroke-opacity=".55" stroke-width="1.3"/>
+ <path d="M20 609Q32 629 77 632Q576 665 1059 638" fill="none" stroke="#f4be70" stroke-opacity=".55"/>
+</svg>

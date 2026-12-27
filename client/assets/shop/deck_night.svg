@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="280" viewBox="0 0 200 280">
+<defs>
+<linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#223d74"/><stop offset=".55" stop-color="#0d1837"/><stop offset="1" stop-color="#223d74"/></linearGradient>
+<linearGradient id="foil" x2=".84" y2="1"><stop stop-color="#c8dcff"/><stop offset=".29" stop-color="#a78558"/><stop offset=".53" stop-color="#c8dcff"/><stop offset=".82" stop-color="#826355"/><stop offset="1" stop-color="#c8dcff"/></linearGradient>
+<pattern id="etch" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 8 0l8 8-8 8Z M4 8l4-4 4 4-4 4Z" fill="none" stroke="#c8dcff" stroke-width=".55" opacity=".22"/></pattern>
+</defs>
+<rect x="1" y="1" width="198" height="278" rx="13" fill="#ede2ca"/>
+<rect x="5" y="5" width="190" height="270" rx="11" fill="url(#cloth)" stroke="url(#foil)" stroke-width="2"/>
+<rect x="10" y="10" width="180" height="260" rx="8" fill="url(#etch)" stroke="#c8dcff" stroke-opacity=".66"/>
+<path d="M22 68V42q20 0 20-20h116q0 20 20 20v196q-20 0-20 20H42q0-20-20-20Z" fill="none" stroke="url(#foil)" stroke-width="2"/>
+<path d="M100 40v42m0 116v42M31 140h19m100 0h19" stroke="#c8dcff" opacity=".65"/>
+<path d="M100 39l6 9-6 9-6-9zm0 184 6 9-6 9-6-9z" fill="url(#foil)"/>
+<g transform="translate(100 140)">
+<circle r="52" fill="#0d1837" stroke="url(#foil)" stroke-width="2"/>
+<circle r="48" fill="url(#etch)" stroke="#c8dcff" stroke-dasharray="1 4"/>
+<path d="M0 -47 12 -13 46 0 12 13 0 47-12 13-46 0-12-13ZM0 -25 7 -7 25 0 7 7 0 25-7 7-25 0-7-7ZM-31-30Q0-58 31-30M-31 30Q0 58 31 30M-31-30Q-55 0-31 30M31-30Q55 0 31 30" fill="none" stroke="url(#foil)" stroke-width="2.8" stroke-linejoin="round"/>
+</g>
+</svg>

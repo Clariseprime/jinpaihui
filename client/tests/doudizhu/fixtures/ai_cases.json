@@ -1,0 +1,128 @@
+{
+  "_meta": {
+    "schema": "ai_cases/1",
+    "purpose": "G6 AI 信息隔离与确定性：同一观察 + 同 seed 必须同输出；注入未公开的暗牌字段不得改变输出；action 必须来自 legal_actions。",
+    "note": "observation 依 INTERNAL_API §3 的 observe 键构造；injected 是测试额外塞进去的“暗牌”字段，AI 若读取即 FAIL。"
+  },
+  "cases": [
+    {
+      "name": "playing_landlord_lead",
+      "options": {"difficulty": "normal", "seed": "20261115"},
+      "injected": [
+        {"opponent_hands": [[0, 1, 2], [4, 5, 6]], "deck": [7, 8, 9], "rng_state": "12345"},
+        {"opponent_hands": [[48, 49, 50], [51, 52, 53]], "deck": [3, 4, 5], "rng_state": "99999"}
+      ],
+      "observation": {
+        "schema_version": 1,
+        "round_id": "ai-case-1",
+        "ruleset_id": "classic_score_v1",
+        "revision": 9,
+        "phase": "playing",
+        "viewer_seat": 0,
+        "hand": [0, 1, 4, 8, 12, 16],
+        "hand_sizes": [6, 17, 17],
+        "landlord": 0,
+        "bottom_cards": [20, 24, 28],
+        "bids": [1, 0, 0],
+        "bid_current": 1,
+        "current_seat": 0,
+        "target": {},
+        "target_seat": -1,
+        "pass_streak": 0,
+        "plays_count": [0, 0, 0],
+        "history": [],
+        "multiplier": 1,
+        "multiplier_breakdown": {"bid": 1, "bombs": 0, "rocket": 0, "spring": false, "anti_spring": false, "cap": 1024},
+        "finished": false,
+        "winner_side": "",
+        "legal_actions": [
+          {"type": "play", "cards": [0], "pattern": "single", "main_rank": 3, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [1], "pattern": "single", "main_rank": 3, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [4], "pattern": "single", "main_rank": 4, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [8], "pattern": "single", "main_rank": 5, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [12], "pattern": "single", "main_rank": 6, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [16], "pattern": "single", "main_rank": 7, "chain_length": 1, "card_count": 1},
+          {"type": "play", "cards": [0, 1], "pattern": "pair", "main_rank": 3, "chain_length": 1, "card_count": 2}
+        ]
+      }
+    },
+    {
+      "name": "farming_follow_pair_with_rocket",
+      "options": {"difficulty": "normal", "seed": "42"},
+      "injected": [
+        {"opponent_hands": [[12, 13], [16, 17]], "deck": [20, 21], "rng_state": "7"},
+        {"opponent_hands": [[40, 41], [44, 45]], "deck": [24, 25], "rng_state": "888"}
+      ],
+      "observation": {
+        "schema_version": 1,
+        "round_id": "ai-case-2",
+        "ruleset_id": "classic_score_v1",
+        "revision": 14,
+        "phase": "playing",
+        "viewer_seat": 0,
+        "hand": [4, 5, 8, 9, 52, 53],
+        "hand_sizes": [6, 9, 11],
+        "landlord": 1,
+        "bottom_cards": [0, 1, 2],
+        "bids": [0, 3, 0],
+        "bid_current": 3,
+        "current_seat": 0,
+        "target": {"type": "play", "cards": [48, 49], "pattern": "pair", "main_rank": 15, "chain_length": 1, "card_count": 2},
+        "target_seat": 1,
+        "pass_streak": 0,
+        "plays_count": [0, 3, 1],
+        "history": [
+          {"revision": 5, "seq": 4, "seat": 1, "move": {"type": "play", "cards": [12], "pattern": "single", "main_rank": 6, "chain_length": 1, "card_count": 1}},
+          {"revision": 6, "seq": 5, "seat": 2, "move": {"type": "play", "cards": [16], "pattern": "single", "main_rank": 7, "chain_length": 1, "card_count": 1}},
+          {"revision": 7, "seq": 6, "seat": 0, "move": {"type": "play", "cards": [4], "pattern": "single", "main_rank": 4, "chain_length": 1, "card_count": 1}}
+        ],
+        "multiplier": 3,
+        "multiplier_breakdown": {"bid": 3, "bombs": 0, "rocket": 0, "spring": false, "anti_spring": false, "cap": 1024},
+        "finished": false,
+        "winner_side": "",
+        "legal_actions": [
+          {"type": "pass", "cards": []},
+          {"type": "play", "cards": [52, 53], "pattern": "rocket", "main_rank": 17, "chain_length": 1, "card_count": 2}
+        ]
+      }
+    },
+    {
+      "name": "bidding_first_call",
+      "options": {"difficulty": "normal", "seed": "99"},
+      "injected": [
+        {"opponent_hands": [[0, 1, 2], [4, 5, 6]], "deck": [7, 8, 9]},
+        {"opponent_hands": [[48, 49, 50], [51, 52, 53]], "deck": [3, 4, 5]}
+      ],
+      "observation": {
+        "schema_version": 1,
+        "round_id": "ai-case-3",
+        "ruleset_id": "classic_score_v1",
+        "revision": 1,
+        "phase": "bidding",
+        "viewer_seat": 0,
+        "hand": [0, 1, 2, 4, 5, 8, 12, 16, 20, 28, 32, 36, 40, 44, 48, 52, 53],
+        "hand_sizes": [17, 17, 17],
+        "landlord": -1,
+        "bottom_cards": [],
+        "bids": [-1, -1, -1],
+        "bid_current": 0,
+        "current_seat": 0,
+        "target": {},
+        "target_seat": -1,
+        "pass_streak": 0,
+        "plays_count": [0, 0, 0],
+        "history": [],
+        "multiplier": 1,
+        "multiplier_breakdown": {"bid": 1, "bombs": 0, "rocket": 0, "spring": false, "anti_spring": false, "cap": 1024},
+        "finished": false,
+        "winner_side": "",
+        "legal_actions": [
+          {"type": "bid", "score": 0},
+          {"type": "bid", "score": 1},
+          {"type": "bid", "score": 2},
+          {"type": "bid", "score": 3}
+        ]
+      }
+    }
+  ]
+}

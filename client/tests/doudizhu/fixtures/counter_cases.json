@@ -1,0 +1,66 @@
+{
+  "_meta": {
+    "schema": "counter_cases/1",
+    "purpose": "G9 记牌器固定用例。expect 以 rank 字符串为键，列出该 rank 应有的 total/own/public_played/known_opponent/unseen/outside_total。",
+    "note": "SPEC §7 示例：三张底牌均为 3，自己为农民且无 3，未出过 3 -> total=4 known=3 unseen=1；地主打出一张后 public_played=1 known=2 unseen=1。"
+  },
+  "cases": [
+    {
+      "name": "spec_example_before_play",
+      "observation": {"viewer_seat": 0, "landlord": 1, "hand": [8, 9, 10], "bottom_cards": [0, 1, 2], "history": []},
+      "expect": {"3": {"total": 4, "own": 0, "public_played": 0, "known_opponent": 3, "unseen": 1, "outside_total": 4}}
+    },
+    {
+      "name": "spec_example_after_landlord_plays_one",
+      "observation": {
+        "viewer_seat": 0,
+        "landlord": 1,
+        "hand": [8, 9, 10],
+        "bottom_cards": [0, 1, 2],
+        "history": [{"revision": 5, "seq": 3, "seat": 1, "move": {"type": "play", "cards": [0], "pattern": "single", "main_rank": 3, "chain_length": 1, "card_count": 1}}]
+      },
+      "expect": {"3": {"total": 4, "own": 0, "public_played": 1, "known_opponent": 2, "unseen": 1, "outside_total": 3}}
+    },
+    {
+      "name": "duplicate_history_card_counted_once",
+      "observation": {
+        "viewer_seat": 0,
+        "landlord": 1,
+        "hand": [8, 9, 10],
+        "bottom_cards": [0, 1, 2],
+        "history": [
+          {"revision": 5, "seq": 3, "seat": 1, "move": {"type": "play", "cards": [0], "pattern": "single", "main_rank": 3, "chain_length": 1, "card_count": 1}},
+          {"revision": 6, "seq": 4, "seat": 1, "move": {"type": "play", "cards": [0], "pattern": "single", "main_rank": 3, "chain_length": 1, "card_count": 1}}
+        ]
+      },
+      "expect": {"3": {"total": 4, "own": 0, "public_played": 1, "known_opponent": 2, "unseen": 1, "outside_total": 3}}
+    },
+    {
+      "name": "landlord_viewer_owns_bottom",
+      "observation": {"viewer_seat": 1, "landlord": 1, "hand": [0, 1, 2, 8], "bottom_cards": [0, 1, 2], "history": []},
+      "expect": {"3": {"total": 4, "own": 3, "public_played": 0, "known_opponent": 0, "unseen": 1, "outside_total": 1}}
+    },
+    {
+      "name": "jokers_single_each",
+      "observation": {"viewer_seat": 0, "landlord": 1, "hand": [52], "bottom_cards": [], "history": []},
+      "expect": {
+        "16": {"total": 1, "own": 1, "public_played": 0, "known_opponent": 0, "unseen": 0, "outside_total": 0},
+        "17": {"total": 1, "own": 0, "public_played": 0, "known_opponent": 0, "unseen": 1, "outside_total": 1}
+      }
+    },
+    {
+      "name": "passes_do_not_decrement",
+      "observation": {
+        "viewer_seat": 0,
+        "landlord": 1,
+        "hand": [8, 9, 10],
+        "bottom_cards": [0, 1, 2],
+        "history": [
+          {"revision": 4, "seq": 2, "seat": 2, "move": {"type": "pass", "cards": []}},
+          {"revision": 5, "seq": 3, "seat": 1, "move": {"type": "pass", "cards": []}}
+        ]
+      },
+      "expect": {"3": {"total": 4, "own": 0, "public_played": 0, "known_opponent": 3, "unseen": 1, "outside_total": 4}}
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+	
+
+	Casino Audio (1.1)
+
+	by  Kenney Vleugels (Kenney.nl)
+
+			------------------------------
+
+	License (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	You may use these assets in personal and commercial projects.
+	Credit (Kenney or www.kenney.nl) would be nice but is not mandatory.
+
+			------------------------------
+
+	Donate:   http://support.kenney.nl
+	Request:  http://request.kenney.nl
+
+	Follow on Twitter for updates:
+	@KenneyNL
+2026-11-13 BJ音效：bj_impact.wav / bj_rise.wav / bj_seal.wav 为本项目 tools/design_bj_audio.py 原创合成。重落牌和筹码碰撞沿用上方Kenney CC0素材。
+
+2026-11-13 BJ音效v3：当前BJ播放的是素材混音，不再使用旧合成v1/v2。
+CC0 sources (edited, layered, filtered and spatially mixed):
+Air whoosh — pyranostudios: https://opengameart.org/content/air-whoosh
+Fantasy Magic Spell — Almitory: https://opengameart.org/content/fantasy-magic-spell
+Bell dings/chimes — PWL: https://opengameart.org/content/bell-dingschimes
+Fire Crackling — AntumDeluge: https://opengameart.org/content/fire-crackling/
+Large Wings Flap — AntumDeluge, based on dave.des CC0 chop: https://opengameart.org/content/large-wings-flap
+Kenney Casino Audio CC0 physical card/chip sounds are also included in the mix.
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+Voice recordings are separate from the CC0 samples. See ASSETS.md.
+
+Slot-machine start/tick/latch/stop/result cues reuse the project's existing Kenney CC0 foley and the above licensed BJ sample mix layers. No new third-party sound library was added for slots.
+

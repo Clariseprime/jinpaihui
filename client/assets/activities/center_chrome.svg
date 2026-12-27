@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941"><defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffdf9b"/><stop offset=".16" stop-color="#8c552c"/><stop offset=".41" stop-color="#d19a55"/><stop offset=".74" stop-color="#593219"/><stop offset="1" stop-color="#e2af63"/></linearGradient><linearGradient id="wood" x2="1" y2=".5"><stop stop-color="#24130d"/><stop offset=".55" stop-color="#472718"/><stop offset=".84" stop-color="#201008"/><stop offset="1" stop-color="#553019"/></linearGradient></defs>
+<path d="M0 76H355V807Q351 850 306 855H220L180 876L144 855H0Z" fill="url(#wood)" stroke="url(#gold)" stroke-width="3"/>
+<path d="M7 139Q7 105 44 105H297Q345 105 345 151V795Q345 844 299 844H220L180 865L145 844H7Z" fill="none" stroke="#a16836" stroke-opacity=".62" stroke-width="2"/>
+<path d="M18 149V811M335 157V795M28 718Q150 684 140 831M312 690Q225 748 302 826M23 101H335" fill="none" stroke="#c28248" opacity=".13" stroke-width="2"/>
+<path d="M0 97H340Q556 97 660 48L807 0H0Z" fill="#130c08" opacity=".65" transform="translate(0 8)"/>
+<path d="M0 93H340Q556 93 660 44L799 0H0Z" fill="url(#wood)" stroke="url(#gold)" stroke-width="3"/>
+<path d="M0 86H340Q556 86 660 37L771 0" fill="none" stroke="#edb66f" stroke-opacity=".43"/>
+<path d="M225 22V67M485 45H611" fill="none" stroke="#d9a461" stroke-width="1.5"/>
+<path d="M471 45l7-7 7 7-7 7Zm-296 789l5-9 5 9-5 9Z" fill="#352115" stroke="#e5b274" stroke-width="1.5"/>
+</svg>

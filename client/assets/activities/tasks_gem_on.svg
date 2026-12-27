@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="metal" x2=".14" y2="1"><stop stop-color="#ffefb1"/><stop offset=".23" stop-color="#9a5725"/><stop offset=".44" stop-color="#e9b86f"/><stop offset=".55" stop-color="#fff0b8"/><stop offset=".70" stop-color="#77411e"/><stop offset=".91" stop-color="#d69a50"/><stop offset="1" stop-color="#fff1b3"/></linearGradient></defs>
+<circle cx="32" cy="34" r="27" fill="#26160a" opacity=".72"/>
+<circle cx="32" cy="31" r="27" fill="url(#metal)" stroke="#a36334"/>
+<circle cx="32" cy="31" r="22" fill="#291e13" stroke="#ffe0a0"/>
+<circle cx="32" cy="31" r="18" fill="#238d40"/>
+<path d="M19 21L30 14L43 18L49 31L39 44L25 47L15 34Z" fill="#238d40"/>
+<path d="M19 21L30 14L43 18L36 28L25 29Z" fill="#96ee75"/>
+<path d="M25 29L36 28L39 44L25 47L15 34Z" fill="#093619"/>
+<path d="M36 28L43 18L49 31L39 44Z" fill="#238d40"/>
+<path d="M20 21l9-3 7 2" fill="none" stroke="#fff8d4" stroke-opacity=".82" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

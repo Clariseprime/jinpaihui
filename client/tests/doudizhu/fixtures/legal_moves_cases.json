@@ -1,0 +1,22 @@
+{
+  "_meta": {
+    "schema": "legal_moves_cases/1",
+    "purpose": "G3 legal_moves 完备性用例。手牌 <=12 张做 2^n 全子集 oracle 对拍（主证据）；oracle=true 表示该用例参与对拍。",
+    "oracle_note": "oracle = 遍历 hand 的全部子集 -> classify 的每个解释 -> beats(解释, target)，与 legal_moves 输出按 (cards|pattern|main_rank|chain_length) 集合比较；target 非空时双方都加 pass。"
+  },
+  "cases": [
+    {"name": "lead_six_cards", "hand": [0, 1, 4, 8, 12, 52], "target": {}, "oracle": true},
+    {"name": "lead_four_of_a_kind_plus_pairs", "hand": [0, 1, 2, 3, 8, 9, 12, 13], "target": {}, "oracle": true, "note": "Q7：4 张 3 的物理对子必须 6 条"},
+    {"name": "follow_single_low", "hand": [4, 5, 8, 12, 16, 52, 53], "target": {"type": "play", "cards": [0], "pattern": "single", "main_rank": 3, "chain_length": 1, "card_count": 1}, "oracle": true},
+    {"name": "follow_pair", "hand": [0, 1, 4, 5, 8, 9, 52, 53], "target": {"type": "play", "cards": [0, 1], "pattern": "pair", "main_rank": 3, "chain_length": 1, "card_count": 2}, "oracle": true, "note": "target 与手牌共用 card_id，仅用于 beats 判定，不要求物理互斥"},
+    {"name": "follow_straight_five", "hand": [0, 4, 8, 12, 16, 20, 52], "target": {"type": "play", "cards": [0, 4, 8, 12, 16], "pattern": "straight", "main_rank": 7, "chain_length": 5, "card_count": 5}, "oracle": true},
+    {"name": "follow_bomb_must_beat", "hand": [0, 1, 2, 3, 4, 5, 6, 7], "target": {"type": "play", "cards": [4, 5, 6, 7], "pattern": "bomb", "main_rank": 4, "chain_length": 1, "card_count": 4}, "oracle": true},
+    {"name": "follow_rocket_target_has_no_beat", "hand": [0, 1, 4, 5, 8, 9], "target": {"type": "play", "cards": [52, 53], "pattern": "rocket", "main_rank": 17, "chain_length": 1, "card_count": 2}, "oracle": true, "note": "王炸最大：手牌无炸时只剩 pass"},
+    {"name": "follow_only_pass_available", "hand": [0, 1, 2, 4, 5], "target": {"type": "play", "cards": [48, 49], "pattern": "pair", "main_rank": 15, "chain_length": 1, "card_count": 2}, "oracle": true}
+  ],
+  "physical_combination_checks": [
+    {"name": "q7_six_pairs_from_four_cards", "hand": [0, 1, 2, 3, 8], "pattern": "pair", "main_rank": 3, "expect_count": 6},
+    {"name": "q7_four_triples_from_four_cards", "hand": [0, 1, 2, 3], "pattern": "triple", "main_rank": 3, "expect_count": 4},
+    {"name": "q7_single_combinations", "hand": [0, 1, 2, 3], "pattern": "single", "main_rank": 3, "expect_count": 4}
+  ]
+}

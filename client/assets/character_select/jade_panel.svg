@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="718" viewBox="0 0 552 718">
+ <defs>
+  <linearGradient id="jade" x2="0.84" y2="1"><stop stop-color="#102922"/><stop offset=".53" stop-color="#0b201a"/><stop offset="1" stop-color="#254236"/></linearGradient>
+  <linearGradient id="gold" x2=".89" y2="1"><stop stop-color="#785332"/><stop offset=".27" stop-color="#e2bc78"/><stop offset=".55" stop-color="#947044"/><stop offset=".83" stop-color="#c1a071"/><stop offset="1" stop-color="#68472b"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#a8b986" stop-opacity=".13"/><stop offset="1" stop-color="#a8b986" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect x="7" y="8" width="538" height="706" rx="41" fill="#0b0b08" opacity=".62"/>
+ <rect x="2" y="2" width="548" height="708" rx="39" fill="url(#jade)" stroke="url(#gold)" stroke-width="2.5"/>
+ <ellipse cx="268" cy="271" rx="242" ry="249" fill="url(#light)"/>
+ <rect x="9" y="10" width="534" height="692" rx="34" fill="none" stroke="#c5a66b" opacity=".44"/>
+ <path d="M15 64Q21 36 56 29L77 16M537 64Q531 36 496 29L475 16M15 653Q21 681 56 688L77 701M537 653Q531 681 496 688L475 701" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+ <path d="M18 659C92 621 134 715 212 684S343 632 409 660S482 684 530 646M18 665C92 629 134 722 212 690S343 638 409 666S482 690 530 652" fill="none" stroke="#d4af69" opacity=".18"/>
+</svg>

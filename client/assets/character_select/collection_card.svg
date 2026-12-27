@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="250" viewBox="0 0 180 250">
+<defs>
+ <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#713943"/><stop offset=".46" stop-color="#542732"/><stop offset="1" stop-color="#351922"/></linearGradient>
+ <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b694f"/><stop offset=".28" stop-color="#f4d3a0"/><stop offset=".58" stop-color="#bb815b"/><stop offset="1" stop-color="#f0cf9b"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4d5" stop-opacity=".15"/><stop offset=".5" stop-color="#fff4d5" stop-opacity="0"/><stop offset="1" stop-color="#19080d" stop-opacity=".16"/></linearGradient>
+ <linearGradient id="caption" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#43202a" stop-opacity=".45"/><stop offset="1" stop-color="#211016" stop-opacity=".82"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-15%" width="140%" height="145%"><feGaussianBlur stdDeviation="3"/></filter>
+ <pattern id="grain" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 7h14M7 0v14" stroke="#f1d3aa" stroke-opacity=".035" stroke-width=".55"/></pattern>
+</defs>
+<rect x="8" y="9" width="164" height="232" rx="17" fill="#16090c" opacity=".45" filter="url(#shadow)"/>
+<rect x="4" y="3" width="172" height="240" rx="17" fill="url(#velvet)" stroke="url(#foil)" stroke-width="1.3"/>
+<rect x="8" y="7" width="164" height="232" rx="14" fill="url(#glass)" stroke="#f8dfb4" stroke-opacity=".2" stroke-width=".7"/>
+<rect x="8" y="7" width="164" height="232" rx="14" fill="url(#grain)"/>
+<path d="M15 24c5-9 13-12 24-12M165 226c-5 9-13 12-24 12" fill="none" stroke="url(#foil)" stroke-opacity=".65" stroke-width="1.15"/>
+<path d="M13 171h154v62H13z" fill="url(#caption)"/>
+<path d="M16 173h148" stroke="url(#foil)" stroke-opacity=".56" stroke-width=".8"/>
+<path d="m90 169 3 3-3 3-3-3z" fill="#e7bc88" opacity=".75"/>
+</svg>

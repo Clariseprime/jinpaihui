@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="112" viewBox="0 0 1672 112">
+<defs><linearGradient id="cream" x2="0" y2="1"><stop stop-color="#fff0dc" stop-opacity=".96"/><stop offset="1" stop-color="#f0cda7" stop-opacity=".95"/></linearGradient><pattern id="grain" width="112" height="46" patternUnits="userSpaceOnUse"><path d="M-20 14Q18-4 64 14T142 12M-15 30Q40 47 91 23T140 27M10 43L42 35L67 43L95 36" fill="none" stroke="#fff8e9" stroke-width="1" opacity=".31"/></pattern></defs>
+<path d="M0 20Q836 16 1672 20V112H0Z" fill="url(#cream)"/>
+<rect x="8" y="24" width="1656" height="82" rx="12" fill="none" stroke="#c98762" stroke-width="1.5"/>
+<rect x="13" y="29" width="1646" height="72" rx="8" fill="none" stroke="#fff5e3" stroke-width="1.4"/>
+<path d="M0 27C105 44 273 26 422 31S715 37 836 31S1170 35 1306 31S1570 43 1672 26V112H0Z" fill="url(#grain)"/>
+<path d="M0 77C111 91 160 120 289 103S556 96 710 109S1011 87 1185 105S1536 88 1672 81V112H0Z" fill="#e5ae89" opacity=".37"/>
+<path d="M0 99C245 116 467 94 672 104S1081 104 1262 103S1569 111 1672 96" fill="none" stroke="#fff1d9" stroke-width="2" opacity=".66"/>
+<g fill="none" stroke="#cb8864" stroke-width="1.8" stroke-linecap="round" opacity=".85"><path d="M16 47V38Q16 32 23 32H42M16 82V92Q16 98 24 98H43M1656 47V38Q1656 32 1649 32H1630M1656 82V92Q1656 98 1648 98H1629"/><path d="M17 40Q23 29 31 32Q25 40 17 40M17 90Q25 90 31 98M1655 40Q1649 29 1641 32Q1647 40 1655 40M1655 90Q1647 90 1641 98"/></g>
+</svg>

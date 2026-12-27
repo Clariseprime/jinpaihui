@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="330" viewBox="0 0 660 330">
+ <defs>
+  <linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#fff2bb"/><stop offset=".25" stop-color="#c6965a"/><stop offset=".55" stop-color="#735034"/><stop offset=".8" stop-color="#e3bb77"/><stop offset="1" stop-color="#50342b"/></linearGradient>
+  <linearGradient id="velvet" x2=".15" y2="1"><stop stop-color="#497f6d"/><stop offset=".5" stop-color="#19483e"/><stop offset="1" stop-color="#081b1c"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#79b79d" stop-opacity=".36"/><stop offset="1" stop-color="#547d6f" stop-opacity="0"/></radialGradient>
+  <radialGradient id="shadow"><stop stop-color="#070908" stop-opacity=".88"/><stop offset="1" stop-color="#070908" stop-opacity="0"/></radialGradient>
+  <pattern id="weave" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0M0 0l9 9" stroke="#e1d1a5" stroke-opacity=".13" stroke-width=".5"/></pattern>
+ </defs>
+ <ellipse cx="330" cy="163" rx="300" ry="162" fill="url(#halo)"/>
+ <ellipse cx="335" cy="268" rx="253" ry="50" fill="url(#shadow)"/>
+ <g transform="translate(95 77) rotate(-8 240 99)">
+  <rect x="0" y="19" width="480" height="182" rx="32" fill="#413123" stroke="url(#gold)" stroke-width="6"/>
+  <rect x="0" y="0" width="480" height="182" rx="30" fill="url(#velvet)" stroke="url(#gold)" stroke-width="7"/>
+  <rect x="11" y="11" width="458" height="160" rx="22" fill="url(#weave)" stroke="#b59763" stroke-width="1.2"/>
+  <rect x="32" y="38" width="416" height="90" rx="13" fill="#0b2427" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M46 84h388M111 43v78m64-78v78m64-78v78m64-78v78m64-78v78" fill="none" stroke="#c6a56c" stroke-opacity=".65"/>
+  <g fill="#f8dba6" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="27"><text x="79" y="74">A</text><text x="143" y="74">K</text><text x="207" y="74">Q</text><text x="271" y="74">J</text><text x="335" y="74">10</text><text x="399" y="74">9</text></g>
+  <g fill="#a9daca" text-anchor="middle" font-family="Georgia" font-size="22"><text x="79" y="111">2</text><text x="143" y="111">3</text><text x="207" y="111">1</text><text x="271" y="111">4</text><text x="335" y="111">2</text><text x="399" y="111">3</text></g>
+  <g fill="none" stroke="#d9b77f" stroke-width="2.5" stroke-linejoin="round">
+   <path d="M70 73l9-19 9 19m-15-6h12m50-13v19m0-8 15-11m-14 10 15 9m48-15q8-8 16 0v11q-8 8-16 0z m8 9 9 8m55-22v13q0 8-9 6l-4-3m51-12 5-4v19m7-15q7-8 14 0v11q-7 8-14 0z m65 2q-9 4-11-4 0-8 9-7 6 2 4 9l-5 10"/>
+  </g>
+  <g fill="#9ed4bc">
+   <circle cx="74" cy="102" r="3"/><circle cx="84" cy="102" r="3"/>
+   <circle cx="133" cy="102" r="3"/><circle cx="143" cy="102" r="3"/><circle cx="153" cy="102" r="3"/>
+   <circle cx="207" cy="102" r="3"/>
+   <circle cx="256" cy="102" r="3"/><circle cx="266" cy="102" r="3"/><circle cx="276" cy="102" r="3"/><circle cx="286" cy="102" r="3"/>
+   <circle cx="330" cy="102" r="3"/><circle cx="340" cy="102" r="3"/>
+   <circle cx="389" cy="102" r="3"/><circle cx="399" cy="102" r="3"/><circle cx="409" cy="102" r="3"/>
+  </g>
+  <path d="M169 149h142" stroke="#b28f63"/><circle cx="216" cy="149" r="7" fill="url(#gold)"/><circle cx="240" cy="149" r="7" fill="url(#gold)"/><circle cx="264" cy="149" r="7" fill="url(#gold)"/>
+  <path d="M27 36V28q0-5 6-5h17m403 13v-8q0-5-6-5h-17M27 146v8q0 5 6 5h17m403-13v8q0 5-6 5h-17" fill="none" stroke="#f2d596" stroke-width="2"/>
+ </g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="346" height="88" viewBox="0 0 346 88">
+ <defs><linearGradient id="paint" x2="0" y2="1"><stop stop-color="#911b34"/><stop offset=".45" stop-color="#671025"/><stop offset=".82" stop-color="#3e0d16"/><stop offset="1" stop-color="#700f24"/></linearGradient><linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fff1c7"/><stop offset=".27" stop-color="#b97c44"/><stop offset=".44" stop-color="#f5d9a4"/><stop offset=".7" stop-color="#a1653a"/><stop offset="1" stop-color="#ffda93"/></linearGradient><path id="face" d="M8 42L16 33L23 20L32 20Q38 7 61 5H285Q308 7 314 20H323L330 33L338 42L330 53L323 66H314Q306 79 285 81H61Q40 79 32 66H23L16 53Z"/></defs>
+ <use href="#face" y="4" fill="#1f0a0c" opacity=".8"/>
+ <use href="#face" fill="url(#paint)" stroke="url(#rim)" stroke-width="4"/>
+ <use href="#face" transform="translate(8.65,3.05) scale(.95,.93)" fill="none" stroke="#f4ce8d" stroke-opacity=".65"/>
+</svg>

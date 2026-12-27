@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "schema": "restore_stages/1",
+    "purpose": "G7 恢复测试的 5 个节点定义：固定 seed + 构造步骤（setup）。run_all 按 setup 真实驱动对局到该节点，再执行 export -> JSON 往返 -> restore，比较四个视角观察（终局还要比 settlement）。",
+    "setup_ops": {
+      "landlord_bid3": "第一位叫分者直接叫 3，坐庄并取底",
+      "first_legal_play": "让当前座位从 observe().legal_actions 里取第一条出牌并 dispatch",
+      "next_seat_pass": "让上一个出牌者的下家 pass（构造 pass_streak=1）",
+      "drive_to_end": "用 AI 把对局打到终局"
+    },
+    "note": "节点定义是数据，构造逻辑在 run_all._g7_apply_op；改节点不需要改测试代码。"
+  },
+  "stages": [
+    {"id": "G7.1", "label": "叫分中", "seed": "20261115", "setup": [], "check_settlement": false},
+    {"id": "G7.2", "label": "取底后", "seed": "20261115", "setup": ["landlord_bid3"], "check_settlement": false},
+    {"id": "G7.3", "label": "出牌中", "seed": "20261115", "setup": ["landlord_bid3", "first_legal_play"], "check_settlement": false},
+    {"id": "G7.4", "label": "一个 pass 后", "seed": "20261115", "setup": ["landlord_bid3", "first_legal_play", "next_seat_pass"], "check_settlement": false},
+    {"id": "G7.5", "label": "终局", "seed": "20261115", "setup": ["landlord_bid3", "drive_to_end"], "check_settlement": true}
+  ]
+}

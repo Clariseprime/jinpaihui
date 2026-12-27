@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="60" viewBox="0 0 260 60">
+<defs>
+  <linearGradient id="wine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#87434d"/><stop offset=".42" stop-color="#642c38"/><stop offset="1" stop-color="#3a1822"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c8"/><stop offset=".22" stop-color="#d8a26d"/><stop offset=".52" stop-color="#9a5a48"/><stop offset=".8" stop-color="#f1cb91"/><stop offset="1" stop-color="#a76c50"/></linearGradient>
+  <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff7dc" stop-opacity=".48"/><stop offset="1" stop-color="#fff7dc" stop-opacity="0"/></linearGradient>
+  <filter id="shadow" x="-15%" y="-30%" width="130%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<path d="M19 57 8 47V17L20 4H240L252 17V43L240 57Z" fill="#17090f" opacity=".48" filter="url(#shadow)"/>
+<path d="M19 57 7 45V17L19 3H241L253 17V43L241 57Z" fill="url(#wine)" stroke="url(#edge)" stroke-width="1.6"/>
+<path d="M22 7H238L249 19V41L238 53H22L11 42V19Z" fill="none" stroke="#ffe6bf" stroke-opacity=".25"/>
+<path d="M20 6H240L250 18H10Z" fill="url(#shine)"/>
+<path d="M17 30 22 25 27 30 22 35ZM233 30 238 25 243 30 238 35Z" fill="#edc58d" opacity=".64"/>
+<path d="M32 16H228" stroke="#facd98" stroke-opacity=".20"/>
+</svg>

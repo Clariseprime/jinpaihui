@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 560 280">
+<defs>
+ <g id="engraving" fill="none" stroke-linejoin="round">
+  <ellipse cx="280" cy="140" rx="235" ry="104"/>
+  <ellipse cx="280" cy="140" rx="221" ry="94"/>
+  <path d="M45 140H13m502 0h32M280 16v20m0 208v20M66 108l-18 32 18 32m428-64 18 32-18 32"/>
+  <path d="M185 185c-33-7-55-25-65-54 22 5 43 19 54 42-29-15-50-40-49-69 22 14 38 37 41 63-26-26-34-50-32-73m241 91c33-7 55-25 65-54-22 5-43 19-54 42 29-15 50-40 49-69-22 14-38 37-41 63 26-26 34-50 32-73"/>
+  <path d="m280 55 66 32v67c0 36-34 62-66 75-32-13-66-39-66-75V87z"/>
+  <path d="m280 65 56 28v61c0 30-30 53-56 65-26-12-56-35-56-65V93z"/>
+  <path d="M280 98c-11 18-35 32-35 50 0 14 19 23 33 9-2 14-6 24-12 28h28c-6-4-10-14-12-28 14 14 33 5 33-9 0-18-24-32-35-50z"/>
+ </g>
+</defs>
+<use href="#engraving" stroke="#1e3356" stroke-width="3" opacity=".52"/>
+<use href="#engraving" transform="translate(0 2)" stroke="#9ab0c9" stroke-width="1.4" opacity=".27"/>
+</svg>

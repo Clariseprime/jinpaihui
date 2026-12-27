@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="112" viewBox="0 0 320 112">
+<defs>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0b4"/><stop offset=".17" stop-color="#be8d43"/><stop offset=".45" stop-color="#f1d296"/><stop offset=".68" stop-color="#69401d"/><stop offset=".88" stop-color="#d6a253"/><stop offset="1" stop-color="#fff0ac"/></linearGradient>
+ <linearGradient id="lacquer" x2="0.2" y2="1"><stop stop-color="#a74750"/><stop offset=".22" stop-color="#6b2034"/><stop offset=".64" stop-color="#4d1022"/><stop offset="1" stop-color="#771a30"/></linearGradient>
+ <linearGradient id="sheen" x2="0" y2="1"><stop stop-color="#ffe2cf" stop-opacity=".23"/><stop offset="1" stop-color="#ffe2cf" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M25 5H295L315 24V90L296 109H24L5 91V25Z" fill="#150e0b" stroke="#25180e" stroke-width="5"/>
+<path d="M25 4H295L315 24V87L295 107H25L5 87V24Z" fill="url(#gold)" stroke="#f3d298" stroke-width="1.5"/>
+<path d="M28 13H292L306 28V83L291 98H29L14 83V28Z" fill="#37161c" stroke="#5e321c" stroke-width="2"/>
+<path d="M30 17H290L301 30V80L288 94H32L19 80V30Z" fill="url(#lacquer)" stroke="#d5a36a"/>
+<path d="M33 21H287L297 33V50Q161 75 23 49V33Z" fill="url(#sheen)"/>
+<path d="M34 25H285M34 87H285" stroke="#f6c386" stroke-opacity=".28"/>
+<path d="M11 30V80M309 30V80" stroke="#fff1ba" stroke-opacity=".7"/>
+</svg>

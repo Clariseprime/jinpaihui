@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="76" viewBox="0 0 320 76">
+<defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fbe1a8"/><stop offset=".19" stop-color="#b99059"/><stop offset=".43" stop-color="#795136"/><stop offset=".77" stop-color="#ba8c57"/><stop offset="1" stop-color="#5c3927"/></linearGradient>
+<linearGradient id="enamel" x2="0" y2="1"><stop stop-color="#6c2733"/><stop offset=".27" stop-color="#551b29"/><stop offset=".76" stop-color="#3e111d"/><stop offset="1" stop-color="#320e19"/></linearGradient>
+</defs>
+<path d="M14 6h292l13 13v39l-13 16H14L1 58V19Z" fill="#190c0e" opacity=".75"/>
+<path d="M15 2h290l13 14v41l-13 13H15L2 57V16Z" fill="url(#metal)" stroke="#744732" stroke-width="1"/>
+<path d="M17 6h286l11 12v37l-11 11H17L6 55V18Z" fill="url(#enamel)" stroke="#291017" stroke-width="1.5"/>
+<path d="M19 9h282l10 11v33l-10 10H19L9 53V20Z" fill="none" stroke="#d4a571" stroke-opacity=".22"/>
+<path d="M25 9h270M25 63h270" stroke="#f3c38e" stroke-opacity=".23"/>
+<path d="M8 34l4 4-4 4-3-4zm304 0 3 4-3 4-4-4z" fill="#dfaf75" opacity=".68"/>
+</svg>

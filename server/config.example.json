@@ -1,0 +1,16 @@
+{
+  "activities": [
+    {
+      "id": "welcome",
+      "title": "欢迎活动",
+      "description": "新玩家见面礼",
+      "start": "2020-01-01T00:00:00Z",
+      "end": "2099-01-01T00:00:00Z",
+      "reward": { "coins": 1000 },
+      "image_url": ""
+    }
+  ],
+  "announcements": [
+    { "title": "欢迎来到金牌会", "content": "全部筹码均为游戏内虚拟数值。" }
+  ]
+}
