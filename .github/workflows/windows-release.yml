@@ -1,0 +1,35 @@
+name: Windows Release
+on:
+  workflow_dispatch:
+    inputs:
+      api_base:
+        description: "正式游戏 API 基址"
+        required: true
+        default: "https://142.11.223.239.sslip.io"
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Inno Setup 6
+        run: choco install innosetup -y --no-progress
+      - name: Build installer
+        shell: pwsh
+        env:
+          JPH_API_BASE: ${{ inputs.api_base || 'https://142.11.223.239.sslip.io' }}
+        run: ./packaging/windows/build.ps1
+      - name: Verify artifact
+        shell: pwsh
+        env:
+          JPH_API_BASE: ${{ inputs.api_base || 'https://142.11.223.239.sslip.io' }}
+        run: ./packaging/windows/verify.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JinPaiHui-Windows-x64
+          path: |
+            build/output/*-Setup.exe
+            build/output/SHA256SUMS.txt
