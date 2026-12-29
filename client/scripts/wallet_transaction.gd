@@ -5,7 +5,7 @@ extends RefCounted
 const FIELDS := [&"claimed", &"balance", &"cash_balance", &"diamond_balance", &"exchange_history",
 	&"exchange_revision", &"shop_inventory", &"owned_card_themes", &"unlocked_characters",
 	&"slots_high", &"slots_pity", &"slots_pending", &"slots_last", &"player_profile",
-	&"activity_progress", &"dice_state", &"npc_banks"]
+	&"activity_progress", &"dice_state", &"npc_banks", &"doudizhu_npc_accounts"]
 const LIMIT := preload("res://scripts/identity_growth.gd").MAX_INTEGER
 
 static func commit(wallet: Node, changes: Dictionary) -> bool:

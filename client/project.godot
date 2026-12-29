@@ -2,7 +2,7 @@ config_version=5
 
 [application]
 config/name="JinPaiHui Community"
-config/version="0.3.1"
+config/version="0.3.2"
 config/icon="res://assets/ui/GoldCardClub.png"
 config/windows_native_icon="res://assets/ui/GoldCardClub.ico"
 boot_splash/image="res://assets/ui/GoldCardClub.png"

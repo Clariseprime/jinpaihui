@@ -3,6 +3,10 @@ extends RefCounted
 # Release numbers and notes are changed only on the user's explicit instruction.
 # v0.1.0 intentionally has no changelog entry.
 const ENTRIES: Array = [{
+	"version": "v0.3.2",
+	"date": "2026-12-29",
+	"body": "• 新增四人暗牌斗地主，每小轮独立结算，自动进入下一轮。\n\n• 支持滑动选牌，多种可用牌型可直接看牌选择。\n\n• 新增四家同步发牌、冰晶、火焰、岩石与暴击演出，可查看各家现金流向和盈亏。"
+}, {
 	"version": "v0.3.1",
 	"date": "2026-12-27",
 	"body": "• 斗地主：新增不洗牌、两副牌不洗牌两种玩法。经典场每局只洗牌一次。\n\n• 牌桌装扮：商城新增斗地主牌桌和场景背景，可自由搭配。\n\n• 账号与云存档：可在设置中管理账号、查看同步状态。仅使用云端存档，断网暂停，恢复联网后自动核对进度。"

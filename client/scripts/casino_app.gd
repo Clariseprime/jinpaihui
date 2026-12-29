@@ -21,6 +21,7 @@ const DiceModel = preload("res://scripts/dice_session.gd")
 const Doudizhu = preload("res://scripts/doudizhu_screen.gd")
 const DoudizhuModel = preload("res://scripts/doudizhu_model.gd")
 const DoudizhuMenu = preload("res://scripts/doudizhu_difficulty_screen.gd")
+const DarkTable = preload("res://scripts/dark_table.gd")
 const CharacterCatalog = preload("res://scripts/character_catalog.gd")
 var doudizhu_model: Node
 var welcome_overlay: Control
@@ -250,7 +251,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				return_to_lobby()
 		elif current is ChipVault or current is Shop:
 			return_to_lobby()
-		elif current is Doudizhu:
+		elif current is Doudizhu or current is DarkTable:
 			current.leave()
 		elif current is DoudizhuMenu:
 			return_to_lobby()
@@ -341,6 +342,10 @@ func replace_screen(screen: Control) -> void:
 	elif current is Doudizhu:
 		current.return_requested.connect(return_to_lobby)
 		current.counter_requested.connect(open_counter_shop)
+	elif current is DarkTable:
+		current.leave_requested.connect(func():
+			show_doudizhu_menu()
+			if current is DoudizhuMenu:current.select_mode(3))
 	elif current is DoudizhuMenu:
 		current.return_requested.connect(return_to_lobby)
 		if current.game=="doudizhu":
@@ -359,9 +364,11 @@ func replace_screen(screen: Control) -> void:
 	create_toast()
 	queue_graphics_update()
 	if audio != null:
-		audio.set_enabled(current is Table or current is Slots or current is ChipVault or current is Dice or current is Doudizhu or current is DoudizhuMenu, session.muted)
+		audio.set_enabled(current is Table or current is Slots or current is ChipVault or current is Dice or current is Doudizhu or current is DoudizhuMenu or current is DarkTable, session.muted)
 		if current is DoudizhuMenu:
 			audio.set_doudizhu_music("menu")
+		elif current is DarkTable:
+			audio.set_doudizhu_music("table",DarkTable.Names[current.tier])
 		elif current is Doudizhu:
 			audio.set_doudizhu_music("table",doudizhu_model.ai_difficulty)
 		else:
@@ -717,6 +724,17 @@ func enter_doudizhu(tier: String) -> void:
 		return
 	if doudizhu_model.busy:
 		show_notice("正在恢复牌局，请稍候")
+		return
+	if current is DoudizhuMenu and current.selected_mode==3:
+		var level:int=DoudizhuMenu.TIERS.find(tier)
+		if level>int(session.identity_profile.current):return
+		if session.cash_balance<DarkTable.Match.MINIMUM[level]:
+			show_notice("暗牌%s场需要 %d 现金"%[tier,DarkTable.Match.MINIMUM[level]])
+			return
+		if doudizhu_model.has_round() and not doudizhu_model.discard_round():return
+		var dark:=DarkTable.new()
+		dark.tier=level
+		replace_screen(dark)
 		return
 	if not check_table_entry("doudizhu", DoudizhuMenu.TIERS.find(tier)):
 		return

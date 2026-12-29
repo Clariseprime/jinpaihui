@@ -228,10 +228,49 @@ func stop_doudizhu_music(duration: float = 0.55) -> void:
 		)
 
 const IMPACT_AUDIO := {
+	"dark_deal0": preload("res://assets/doudizhu/dark_deal0.res"),
+	"dark_deal1": preload("res://assets/doudizhu/dark_deal1.res"),
+	"dark_deal2": preload("res://assets/doudizhu/dark_deal2.res"),
+	"dark_deal3": preload("res://assets/doudizhu/dark_deal3.res"),
+	"dark_pick": preload("res://assets/doudizhu/dark_pick.res"),
+	"dark_flip": preload("res://assets/doudizhu/dark_flip.res"),
+	"dark_payout": preload("res://assets/doudizhu/dark_payout.res"),
+
+	"dark_ice": preload("res://assets/doudizhu/dark_ice.res"),
+	"dark_rock": preload("res://assets/doudizhu/dark_rock.res"),
+	"dark_fire": preload("res://assets/doudizhu/dark_fire.res"),
+	"dark_crit": preload("res://assets/doudizhu/dark_crit.res"),
+	"dark_rush": preload("res://assets/doudizhu/dark_rush.res"),
+	"dark_notes": preload("res://assets/doudizhu/dark_notes.res"),
+	"dark_round": preload("res://assets/doudizhu/dark_round.res"),
+
 	"fuse": preload("res://assets/doudizhu/fuse.wav"),
 	"blast": preload("res://assets/doudizhu/blast.wav"),
 	"lift": preload("res://assets/doudizhu/lift.wav")
 }
+
+# 暗牌每拍四家共用一次声音，连续发牌避开上一张的样本。
+var last_dark_deal:=-1
+var dark_pick_time:=-100
+func play_dark_effect(key:String, db:float=-8.) -> void:
+	if muted or not active:return
+	match key:
+		"deal":
+			last_dark_deal=(last_dark_deal+random.randi_range(1,3))%4
+			key="deal%d"%last_dark_deal
+			db+=random.randf_range(-1.6,.8)
+		"stand":
+			var now:=Time.get_ticks_msec()
+			if now-dark_pick_time<45:return
+			dark_pick_time=now
+			key="pick"
+		"land","shuffle":
+			key="flip"
+			db-=2.
+		"collect":
+			play("collect")
+			return
+	play_doudizhu_effect("dark_"+key,db)
 
 func play_doudizhu_effect(key: String, db: float = -7.0) -> void:
 	if muted or not active: return
@@ -246,7 +285,7 @@ func play_doudizhu_effect(key: String, db: float = -7.0) -> void:
 	player.stream=stream
 	player.volume_db=db
 	player.set_meta("nominal_db",db)
-	player.pitch_scale=1.0
+	player.pitch_scale=random.randf_range(.955,1.06) if key.begins_with("dark_") else 1.0
 	player.set_meta("kind","doudizhu_pack_effect")
 	player.set_meta("started",Time.get_ticks_msec())
 	player.play()

@@ -22,6 +22,171 @@ func _ready() -> void:
 	if review.is_empty() or session.persistence:
 		get_tree().quit(1)
 		return
+	if review.begins_with("dark-"):
+		session.cash_balance=12000
+		show_doudizhu_menu()
+		await get_tree().create_timer(.5).timeout
+		current.mode_buttons[3].pressed.emit()
+		if review!="dark-menu":
+			current.cards[0].pressed.emit()
+			assert(current is DarkTable)
+			await get_tree().create_timer(.35).timeout
+			current.action.pressed.emit()
+			if review.begins_with("dark-fx"):
+				await get_tree().create_timer(1.5).timeout
+			if review.begins_with("dark-fx"):
+				var g=current.game
+				g.tier=3
+				current.tier=3
+				g.bank=[12000,12000,12000,12000]
+				var video:=review in ["dark-fx-film","dark-fx-choice"]
+				var played:=[[32,33,28,29,24,25,20,21],[8,9,10,4,5,6,48,44,40,2],[34,35,30,31,26,27,49,36,15,11],[78,74,70,67,63,58,41,77,12]]
+				var groups:=[1,2,1,0]
+				g.round_no=3
+				g.hands=[[16,0],[],[],[55]]
+				g.shown=[[16,33],[4,9],[26,49],[12,74]]
+				if review in ["dark-fx-bomb","dark-fx-storm"]:
+					g.round_no=1
+					g.hands=[[],[],[],[]]
+					g.shown=[[8,4],[16,17],[40,41],[48,49]]
+					played=[[8,9,4,5,0,1],[16,17,18,19,70,12],[40,41,36,37,32,33],[48,49,42,43,10,2]]
+					groups=[1,3,1,1]
+				if video:
+					# 对照桌面实拍第一轮，三张 2 对两组三张 5，自己留小王。
+					g.round_no=1
+					played=[[48,49,50,28,29],[8,9,10,20,16,4],[11,62,63,44,45,32],[46,47,24,21,12,64]]
+					groups=[2,2,2,1]
+					g.hands=[[52],[],[],[]]
+					g.shown=[[48,49],[8,9],[44,45],[46,47]]
+					var saved=g.hands.duplicate(true)
+					for seat in 4:
+						g.hands[seat].append_array(played[seat])
+						g.hands[seat].sort_custom(func(a,b):return g.Cards.rank_of(a)>g.Cards.rank_of(b))
+					g.arrivals=g.hands.duplicate(true)
+					current.draw_round()
+					while not current.director.done:await get_tree().process_frame
+					DirAccess.make_dir_recursive_absolute(capture_path.get_basename())
+					var a=current.layer.get_node("Pick48")
+					var start:Vector2=a.get_global_transform_with_canvas()*Vector2(19,47)
+					var end:Vector2=current.layer.get_node("Pick29").get_global_transform_with_canvas()*Vector2(19,47)
+					if review=="dark-fx-choice":
+						get_viewport().gui_disable_input=false
+						for j in 4:
+							var touch:InputEvent=InputEventScreenTouch.new() if j in [0,3] else InputEventScreenDrag.new()
+							if j in [0,3]:touch.pressed=j==0
+							touch.position=[start,end,start+Vector2(64,0),start+Vector2(64,0)][j]
+							get_viewport().push_input(touch,true)
+						print("TOUCH reverse ",current.chosen)
+						assert(current.chosen==[48,49])
+						current.chosen=[]
+						current.update()
+					for frame_id in 90:
+						if frame_id==10:dark_input(start,1)
+						if frame_id>10 and frame_id<=30:dark_input(start.lerp(end,(frame_id-10)/20.),0)
+						if frame_id==31:dark_input(end,-1)
+						if frame_id==60:
+							print("SWIPE ",current.chosen," choices=",is_instance_valid(current.chooser))
+							if not is_instance_valid(current.chooser) or current.chosen.size()!=5:
+								get_tree().quit(1)
+								return
+							if review=="dark-fx-choice":
+								capture_after_draw()
+								return
+							var slot=current.chooser.get_child(0)
+							var target:Vector2=slot.get_global_transform_with_canvas()*Vector2(120,104)
+							dark_input(target,1)
+							dark_input(target,-1)
+							assert(not is_instance_valid(current.chooser) and not current.action.disabled)
+						await RenderingServer.frame_post_draw
+						write_dark_frame(frame_id)
+					for id in g.hands[0]:current.origins[id]=current.layer.get_node("Pick%d"%id).position
+					g.hands=saved
+				g.pile=range(108)
+				g.used=[]
+				for hand in g.hands:
+					for id in hand:g.pile.erase(id)
+				g.revealed=true
+				for cards in played:
+					for id in cards:
+						assert(id in g.pile)
+						g.pile.erase(id)
+						g.used.append(id)
+					var group=groups[g.plays.size()]
+					var p=g.Rules.choices(cards).filter(func(opt):return opt.group==group)[0]
+					if not video and review not in ["dark-fx-bomb","dark-fx-storm"]:assert(p.mult==20)
+					p.cards=cards
+					p.points=g.Rules.points(cards)
+					g.plays.append(p)
+				g.settle()
+				var expected:=10 if video else 5
+				if review in ["dark-fx-bomb","dark-fx-storm"]:assert(g.records.size()==3 and g.records.all(func(r):return r[1]==1))
+				else:assert(g.records.any(func(r):return r[3]==expected and r[2]>0))
+				session.cash_balance=g.bank[0]
+				current.draw_round()
+				if review in ["dark-fx-elements","dark-fx-storm"]:
+					if review=="dark-fx-storm":current.director.clock=4.15
+					DirAccess.make_dir_recursive_absolute(capture_path.get_basename())
+					for frame_id in 420:
+						await RenderingServer.frame_post_draw
+						write_dark_frame(frame_id)
+					assert(current.director.shown.size()==4)
+					capture_after_draw()
+					return
+				if review=="dark-fx-perf":
+					var samples:=[]
+					var start:=Time.get_ticks_usec()
+					var last:=start
+					while not current.director.done:
+						await RenderingServer.frame_post_draw
+						var now:=Time.get_ticks_usec()
+						if now-last>30000:print("DARK_SLOW ",current.director.clock," ",(now-last)*.001)
+						samples.append((now-last)*.001)
+						last=now
+					samples.sort()
+					print("DARK_PERF frames=",samples.size()," mean_fps=",samples.size()*1e6/(last-start)," p50=",samples[int(samples.size()*.5)]," p95=",samples[int(samples.size()*.95)]," p99=",samples[int(samples.size()*.99)]," worst=",samples.back())
+					capture_after_draw()
+					return
+				if review=="dark-fx-film":
+					await film_dark()
+					capture_after_draw()
+					return
+				var scene_time:float={"dark-fx-bomb":8.94,"dark-fx":4.84,"dark-fx-hit":14.19,"dark-fx-cash":15.54,"dark-fx-title":5.65,"dark-fx-flip":2.42}.get(review,25.)
+				current.director.clock=scene_time-.54
+				await get_tree().create_timer(.54).timeout
+				current.layer.process_mode=Node.PROCESS_MODE_DISABLED
+				capture_after_draw()
+				return
+			for i in 5:
+				assert(current.game.round_no==i+1)
+				current.hint()
+				if review=="dark-hand" and i==4:
+					while not current.director.done:await get_tree().process_frame
+					for id in current.game.hands[0]:
+						var pick=current.layer.get_node("Pick%d"%id)
+						assert(pick.visible and pick.position.y>=DarkTable.PICK_Y-25. and pick.position.y<=DarkTable.PICK_Y)
+					break
+				if review=="dark-reveal" and i==2:
+					current.chosen=current.game.hands[0].slice(0,8)
+					current.selection=0
+					current.update()
+				current.action.pressed.emit()
+				assert(current.game.paid_round==i+1)
+				if review=="dark-reveal" and i==2:break
+				current.director.finish()
+				if i<4:current.next_deal()
+			if review=="dark-restart":
+				var balance=session.cash_balance
+				current.action.pressed.emit()
+				assert(current.game.round_no==1 and not current.started and session.cash_balance==balance)
+				current.action.pressed.emit()
+				current.rules()
+				current.leave()
+				current.hint()
+				assert(current.started and current.modal==null)
+			if review=="dark-rules":current.rules()
+		await get_tree().create_timer(.6).timeout
+		capture_after_draw()
+		return
 	if review.begins_with("inbox-"):
 		var cloud = get_node("/root/ServerClient")
 		cloud.app = self
@@ -3708,6 +3873,55 @@ func preview_inbox(cloud) -> void:
 	cloud.panel.center("code")
 	await capture_after_draw()
 
+func dark_input(pos:Vector2,state:int):
+	var event:InputEventMouse=InputEventMouseMotion.new() if state==0 else InputEventMouseButton.new()
+	if state:
+		event.button_index=MOUSE_BUTTON_LEFT
+		event.pressed=state>0
+	event.button_mask=MOUSE_BUTTON_MASK_LEFT if state>=0 else 0
+	event.position=pos
+	event.global_position=pos
+	get_viewport().gui_disable_input=false
+	if state==1:
+		var move:=InputEventMouseMotion.new()
+		move.position=pos
+		move.global_position=pos
+		get_viewport().push_input(move,true)
+		print("PICK ",pos," ",get_viewport().gui_get_hovered_control())
+	get_viewport().push_input(event,true)
+
+func write_dark_frame(index:int):
+	var frame:=get_viewport().get_texture().get_image()
+	frame.resize(832,468,Image.INTERPOLATE_BILINEAR)
+	frame.save_jpg(capture_path.get_basename().path_join("%06d.jpg"%roundi(index*1000./60.)),.93)
+
+func film_dark():
+	var root_path:=capture_path.get_basename()
+	DirAccess.make_dir_recursive_absolute(root_path)
+	# 离线复拍由启动器指定固定时间步，每帧输出，运行性能另测。
+	assert(current.action==null)
+	var count:=90
+	while not current.director.done:
+		await RenderingServer.frame_post_draw
+		write_dark_frame(count)
+		count+=1
+	assert(abs(count-1299)<=3)
+	assert(is_equal_approx(current.director.times[0]-current.director.times[3],3.0))
+	for id in current.game.hands[0]:
+		assert(is_equal_approx(current.layer.get_node("Carry%d"%id).position.y,current.director.rows[0].position.y-55.))
+	assert(current.layer.get_node("Cash0").text.ends_with(str(session.cash_balance)))
+	current.game.paid_round=current.game.round_no
+	for k in 318:
+		await RenderingServer.frame_post_draw
+		write_dark_frame(count+k)
+	assert(current.game.round_no==2 and not current.game.revealed and current.director.done)
+	var counts:=[0,0,0,0]
+	for path in current.director.paths:counts[path[3]]+=1
+	print("DEAL paths ",counts)
+	assert(counts==[7,8,8,8])
+	for i in range(1,4):
+		assert(current.layer.get_node("Count%d"%i).text=="8张")
+
 func capture_after_draw() -> void:
 	if DisplayServer.get_name()=="headless":
 		if is_instance_valid(current):
@@ -4181,7 +4395,7 @@ func preview_header_click(node_name: String) -> void:
 		for voice in audio.voices:
 			if voice.get_meta("kind","") == "back_home" and voice.playing:
 				playing = true
-		print("BACK_SOUND muted=",session.muted," playing_on_lobby=",playing," triggered=",audio.last_played.has("back_home")," legacy_ui=",audio.last_played.has("ui")," duration=",audio.samples.card-place-1.get_length()," version=",Release.version())
+		print("BACK_SOUND muted=",session.muted," playing_on_lobby=",playing," triggered=",audio.last_played.has("back_home")," legacy_ui=",audio.last_played.has("ui")," duration=",audio.samples["card-place-1"].get_length()," version=",Release.version())
 
 # Isolated presentation reel: no assertions, persistence, or changes to normal play.
 func play_settlement_review() -> void:

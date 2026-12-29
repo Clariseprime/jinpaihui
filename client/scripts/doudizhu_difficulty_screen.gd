@@ -107,9 +107,14 @@ func _ready() -> void:
 		title.name="DifficultyTitle"
 		heading("›",Rect2(308,555,40,60),32,b)
 		if game!="doudizhu": heading(Tables.description(game,i),Rect2(0,623,374,44),19,b)
+		else:
+			var dark=preload("res://scripts/doudizhu/dark_match.gd")
+			var info:=heading("底分 %d · 准入 %d · 轮限 %d"%[dark.UNIT[i],dark.MINIMUM[i],dark.LIMIT[i]],Rect2(0,620,374,45),20,b)
+			info.name="DarkCash"
+			info.hide()
 		var tier: String=TIERS[i]
 		b.pressed.connect(func():
-			if not entering and selected_mode < 3 and b.visible:
+			if not entering and selected_mode < 4 and b.visible:
 				difficulty_requested.emit(tier))
 		b.button_down.connect(func(): hover(b, true, true))
 		b.button_up.connect(func(): hover(b, b.is_hovered() or b.has_focus()))
@@ -142,7 +147,7 @@ func _ready() -> void:
 	entry.tween_property(page_layer,"position:x",0.0,0.36).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	entry.tween_callback(func():
 		entering=false
-		for card in cards: card.disabled=selected_mode >= 3 or not card.visible)
+		for card in cards: card.disabled=selected_mode >= 4 or not card.visible)
 	resized.connect(fit_safe_area)
 	fit_safe_area()
 
@@ -158,7 +163,7 @@ func build_modes() -> void:
 		tab.size = Vector2(294,91)
 		tab.toggle_mode = true
 		tab.button_pressed = i == 0
-		tab.accessibility_name = MODES[i] + ("" if i < 3 else "，暂未开放")
+		tab.accessibility_name = MODES[i] + ("" if i < 4 else "，暂未开放")
 		for state in ["normal","hover","pressed","hover_pressed"]:
 			var active: bool = state in ["pressed","hover_pressed"]
 			var strip := AtlasTexture.new()
@@ -171,7 +176,7 @@ func build_modes() -> void:
 			tab.add_theme_stylebox_override(state,skin)
 		var label := heading(MODES[i],Rect2(41,0,157,91),27 if i != 2 else 24,tab)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		var note := heading("›" if i<3 else "未开放",Rect2(198,0,80,91),34 if i<3 else 18,tab)
+		var note := heading("›" if i<4 else "未开放",Rect2(198,0,80,91),34 if i<4 else 18,tab)
 		if i != 0: note.modulate = Color("dbc7c1")
 		mode_buttons.append(tab)
 	preview = Control.new()
@@ -197,13 +202,14 @@ func select_mode(index: int) -> void:
 		mode_buttons[i].set_pressed_no_signal(i == index)
 	if selected_mode == index: return
 	selected_mode = index
-	section.text = MODES[index]+" · 选择难度场" if index < 3 else "玩法预告"
-	preview.visible = index >= 3
+	section.text = MODES[index]+" · 选择难度场" if index < 4 else "玩法预告"
+	preview.visible = index >= 4
 	preview_title.text = MODES[index]
 	if preview.visible: Motion.arrive(preview, Vector2(12,0))
 	for i in cards.size():
 		var card := cards[i]
-		card.visible = index < 3 and (session == null or i <= int(session.identity_profile.current))
+		card.get_node("DarkCash").visible=index==3
+		card.visible = index < 4 and (session == null or i <= int(session.identity_profile.current))
 		card.disabled = entering or not card.visible
 		if card.visible: Motion.arrive(card,Vector2(10,0))
 
